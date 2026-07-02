@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<header>
+	<!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+	<title>Meet Your Advisor</title>
+	<link rel="icon" href="favicon.ico" />
+<script>
+	let hashValue = window.location.hash;
+	if (hashValue.startsWith('#')) {
+		hashValue = hashValue.substring(1);
+	} else {
+		// alert("no hash Value")
+		hashValue = "meet_your_advisor"
+	}
+// alert(hashValue)
+getData("pageHeader")
+getData("pageFooter")
+getData(hashValue)
+
+
+window.addEventListener('hashchange', function (event) {
+    console.log('Hash changed!');
+	var oldHash = event.oldURL.split('#')[1] || 'meet_your_advisor'
+	var newHash = event.newURL.split('#')[1] || ''
+    console.log('Old hash:', oldHash);
+    console.log('New hash:', newHash);
+	getData(newHash)
+	document.getElementById(oldHash).classList.remove('active')
+	document.getElementById(newHash).classList.add('active')
+
+}, false);
+
+async function getData(page) {
+	var url = "app_header.html"
+	var pageContainer = page
+	switch(page){
+		case "pageFooter":
+			url = "app_footer.html"
+			break;
+		case "pageHeader":
+			url = "app_header.html"
+			break;
+		default :
+			url = `${page}.html`
+			pageContainer = "pageBody"
+			break;
+	}
+
+	
+	try {
+		const response = await fetch(url);
+		if (!response.ok) {
+			throw new Error(`Response status: ${response.status}`);
+		}
+
+		const htmlText = await response.text();
+
+        // Create a temporary container to parse HTML
+        const tempDiv = document.createElement("div");
+        tempDiv.innerHTML = htmlText;
+		document.getElementById(pageContainer).innerHTML = tempDiv.innerHTML;
+
+        // Extract and execute scripts
+        const scripts = tempDiv.querySelectorAll("script");
+        scripts.forEach(script => {
+            const newScript = document.createElement("script");
+            if (script.src) {
+                // External script
+                newScript.src = script.src;
+            } else {
+                // Inline script
+                newScript.textContent = script.textContent;
+            }
+            document.body.appendChild(newScript);
+            script.remove(); // Remove from tempDiv to avoid duplication
+        });
+
+        // Insert remaining HTML into target element
+        
+
+
+		//const html = await response.text();
+		//document.getElementById(pageContainer).innerHTML=html
+	} catch (error) {
+		console.error(error.message);
+	}
+}
+
+function stripHtmlTag(str){ return str.replace(/<\/?[^>]+(>|$)/g, "") }
+function removeLinebreak(str){ return str.replace(/(\r\n|\n|\r)/g, "").replace(/\s+/g, " ") }
+    
+</script>
+</header>
+<body>
+
+<div class="container-fluid">
+	<div id="pageHeader" class="mblue-bg-color"></div>
+	<div class="blank-spaceholder">&nbsp;</div>
+	<div id="pageBody"   class="container-lg lead">Hello world</div>
+	<div id="pageFooter" class="mblue-bg-color"></div>
+</div>
+<style>
+.blank-spaceholder {height:11rem ;}
+ @media  (max-width: 768px) {
+	.blank-spaceholder {height:70vw !important;}
+} 
+
+
+/*	
+@media only screen and (min-width: 376px) {
+	.blank-spaceholder {height:20rem !important;}
+}
+@media only screen and (max-width: 376px) {
+	.blank-spaceholder {height:20rem !important;}
+} */
+
+#pageHeader{
+	margin:0 auto;
+}
+#pageBody{
+	min-height: 76vh;
+}
+.maize-bg-color {background-color: #FFCB05;}
+.maize{color: #FFCB05;}
+.mblue-bg-color {background-color: #00274C;}
+.mblue {color: #00274C;}
+.active{ font-weight: bold; color:#FFCB05 !important;}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+</body>
+</html>

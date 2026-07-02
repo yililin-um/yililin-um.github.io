@@ -1,0 +1,145 @@
+<div class="row px-2 py-2">
+    <div class="col">
+        <div class="h2">Your CSE 24x7 Advising Assistant</div>
+        <div>
+            Get answers to your advising questions anytime
+        </div>
+        <div class="text-center">&nbsp;</div> 
+    </div>
+    <div class="row mt-5">
+        <div class="col text-left">
+        <img src="images/Chatbot-Logo.png" style="width:70%" alt="chat bot logo"></i><br/>
+            <a href="https://umgpt.umich.edu/maizey/cseuaoadvisingmaizey" target="_blank">
+                <button type="button" class="btn-dark mt-1 pb-1 px-2 w-80 h4 rounded">Try now !</button>
+            </a>    
+        </div>
+        <div class="col h4 mt-5">
+        💬 Quick Questions You Can Ask the Bot
+            <br/><br/>
+            The CSE Advising Bot can help with a wide range of topics -- just type your question in your own words!
+            <br/><br/>
+            Below are a few examples to get you started:
+        </div>
+    </div>
+    
+    <hr>
+    <div class="row pt-3">
+        <div class="col-lg-4 col-sm-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">🗓️ Enrollment & Registration</h4>
+                    <p class="card-text">
+                        <ul>
+                            <li>When is the add/drop deadline? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                            <li>How do I request an override? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                            <li>I’m a transfer student with EECS departmental credit 
+                                but not direct credit for the EECS 280 prereq. Can I still enroll? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                        </ul>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">📝 Courses & Prereqs</h4>
+                    <p class="card-text">
+                        <ul>
+                            <li>What is EECS 445 about? Please provide a more <strong>in-depth overview</strong> of the course, 
+                                including <strong>student feedback</strong>. 
+                                What are the <strong>recommendations for preparing</strong> for the course in advance? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                            <li>What classes are similar to EECS 445? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                           
+                        </ul>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">🧠 Academic Support & Policy</h4>
+                    <p class="card-text">
+                        <ul>
+                            <li>What happens after an honor code violation? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                            <li>Can I request an Incomplete? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                            <li>What if I’m on academic probation? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                        </ul>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="row pt-3">
+        <div class="col-lg-4 col-sm-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">🎓 Degree Planning</h4>
+                    <p class="card-text">
+                        <ul>
+                            <li>How do I declare the CS-ENG major? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                            <li>What’s the process for CS minor or DS-ENG? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                            <li>How can I transfer credits? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                        </ul>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">🌐 Frequently Asked Student Topics</h4>
+                    <p class="card-text">
+                        <ul>
+                            <li>What is a CPT/OPT/Reduced Course load letter, and how do I apply? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                            <li>Will a “W” show on my transcript if I drop a class? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                            <li>What resources are available for financial aid and scholarships? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                            <li>Where can I get mental health and wellness support? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                        </ul>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">📈 Future Planning</h4>
+                    <p class="card-text">
+                        <ul>
+                            <li>Where can I find grad school resources? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                            <li>Are there research opportunities? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                            <li>Where can I find job postings and internships? <i class="bi bi-copy" title="Copy to clipboard"></i></li>
+                        </ul>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+   
+<script>
+// Select all <li> elements
+const listItems = document.querySelectorAll("li");
+listItems.forEach(li => {
+    li.addEventListener("click", async () => {
+      try {
+        // Copy the innerHTML of the clicked <li>
+        const htmlContent = removeLinebreak(stripHtmlTag(li.innerHTML))
+        await navigator.clipboard.writeText(htmlContent)
+        console.log(`Copied: ${htmlContent}`);
+        alert(`Copied to clipboard: ${htmlContent}`)
+      } catch (err) {
+        console.error("Failed to copy: ", err)
+        alert("Copy failed. Your browser may not support Clipboard API.")
+      }
+    })
+  })
+</script>
+<style>
+li:hover {
+    cursor: pointer; 
+    font-size:110%;
+    background-color: rgb(224, 224, 224);
+}
+</style>
