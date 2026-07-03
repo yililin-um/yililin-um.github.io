@@ -37,17 +37,17 @@ window.addEventListener('hashchange', function (event) {
 }, false);
 
 async function getData(page) {
-	var url = "app_header.html"
+	var url = "pages/app_header.html"
 	var pageContainer = page
 	switch(page){
 		case "pageFooter":
-			url = "app_footer.html"
+			url = "pages/app_footer.html"
 			break;
 		case "pageHeader":
-			url = "app_header.html"
+			url = "pages/app_header.html"
 			break;
 		default :
-			url = `${page}.html`
+			url = `pages/${page}.html`
 			pageContainer = "pageBody"
 			break;
 	}
